@@ -1,0 +1,5 @@
+interface:
+  display_name: "Statechart"
+  short_description: "Draw state machines and shortest counterexamples"
+policy:
+  allow_implicit_invocation: false
