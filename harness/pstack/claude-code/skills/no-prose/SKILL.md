@@ -10,7 +10,9 @@ In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md
 
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
 
-Scope defaults to the repository root, or to the directories and files the caller names.
+Scope defaults to the repository root, or to the directories and files the caller names. For an audit-only request, report findings and stop before editing files or running experiments. Follow the workspace's authorization rules for edits, deletions and evaluation runs.
+
+For a symlinked installation, resolve this file to its real path before following relative links. Read the linked files directly even if their skills are absent from the command list.
 
 ## 1. Inventory and classify
 
@@ -18,18 +20,18 @@ List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAU
 
 ## 2. Enforce first and delete dead prose
 
-Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.
+Apply [Encode Lessons in Structure](../principle-encode-lessons-in-structure/SKILL.md) before ablating any prose.
 
 1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
 2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
 3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
 4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.
 
-If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.
+If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. If the evaluation cannot run, report what remains unverified and keep the unevaluated instructions.
 
 ## 3. Run a blinded ablation eval on surviving prose
 
-Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
+Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) for blinding and grading. Its [Arena phases B and C](../arena/SKILL.md) describe candidate and judge selection. If the required isolation, transcripts or independent judge are unavailable, report the limitation and skip evaluation-based pruning.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.

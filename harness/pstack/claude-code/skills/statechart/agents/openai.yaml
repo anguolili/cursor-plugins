@@ -1,5 +1,5 @@
 interface:
   display_name: "Statechart"
-  short_description: "Draw state machines and shortest counterexamples"
+  short_description: "Draw TLA+ state machines and Lean 4 proofs, including gaps"
 policy:
   allow_implicit_invocation: false

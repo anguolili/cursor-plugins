@@ -1,0 +1,5 @@
+interface:
+  display_name: "No prose"
+  short_description: "Audit agent instructions and test which rules help"
+policy:
+  allow_implicit_invocation: false
