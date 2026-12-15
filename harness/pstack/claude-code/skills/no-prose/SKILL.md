@@ -27,11 +27,11 @@ Apply [Encode Lessons in Structure](../principle-encode-lessons-in-structure/SKI
 3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
 4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.
 
-If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. If the evaluation cannot run, report what remains unverified and keep the unevaluated instructions.
+If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. If the evaluation cannot run, stop before Steps 3 and 4, report what remains unverified and keep the unevaluated instructions.
 
 ## 3. Run a blinded ablation eval on surviving prose
 
-Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) for blinding and grading. Its [Arena phases B and C](../arena/SKILL.md) describe candidate and judge selection. If the required isolation, transcripts or independent judge are unavailable, report the limitation and skip evaluation-based pruning.
+Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) for blinding and grading. Consult [Arena](../arena/SKILL.md) for runner selection (A.3), dispatch (B) and judging (C). Use only the [Subagents section](../poteto-mode/SKILL.md#subagents) for reasoning levels. Follow the host’s model and delegation rules. If the required isolation, transcripts or independent judge are unavailable, report the limitation and skip evaluation-based pruning.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
